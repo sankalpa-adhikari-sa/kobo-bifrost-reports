@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kobo Bifrost Reports",
+  "version": "../package.json",
+  "identifier": "app.kobobifrost.reports",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Kobo Bifrost Reports",
+        "visible": false,
+        "width": 1320,
+        "height": 860,
+        "minWidth": 1000,
+        "minHeight": 640,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg", "appimage", "deb", "rpm", "pacman"],
+    "category": "Productivity",
+    "shortDescription": "Turn KoboToolbox submissions into your own Excel and Word files",
+    "homepage": "https://github.com/sankalpa-adhikari-sa/kobo-bifrost-reports",
+    "linux": {
+      "pacman": {
+        "depends": ["hicolor-icon-theme"],
+        "optdepends": ["org.freedesktop.secrets: keep the KoboToolbox token in the password store", "xdg-utils: open files and folders"]
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRDNzlGRThEQTY1QkNCMkQKUldRdHkxdW1qZjU1VEdQVFBPTTBkcTM4WUU5Rk5kdEM3OXVNUVpNQlhEeUYwTFhUVUtmeUdFOFoK",
+      "requireSignedVersion": true
+    }
+  }
+}
